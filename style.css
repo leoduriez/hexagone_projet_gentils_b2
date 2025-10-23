@@ -1,0 +1,122 @@
+:root {
+    --bg-color: #4a4a56;
+    --hexagon-color: #a8e6f5;
+    --hex-size: 60px;
+    --hex-spacing: 10px;
+    --animation-duration: 2.5s;
+    --wave-delay: 0.2s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    padding: 2rem;
+}
+
+/* === DISPOSITION === */
+.hexagon-diamond {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--hex-spacing) * -1);
+}
+
+.hex-row {
+    display: flex;
+    gap: var(--hex-spacing);
+}
+
+.hex-row:nth-child(even) {
+    margin-left: 0;
+}
+
+.hexagon {
+    width: var(--hex-size);
+    height: calc(var(--hex-size) * 1.1547);
+    background-color: var(--hexagon-color);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    animation: wave var(--animation-duration) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* === ANIMATION === */
+@keyframes wave {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        border-radius: 0%;
+    }
+    50% {
+        opacity: 0;
+        transform: scale(0.3);
+        border-radius: 50%;
+    }
+}
+
+
+/* === DELAYS PAR CERCLE === */
+/* Cercle 1: Centre */
+.row-4 .hexagon:nth-child(4) { 
+    animation-delay: 0s; 
+}
+
+/* Cercle 2: 6 hexagones autour du centre */
+.row-3 .hexagon:nth-child(3),
+.row-3 .hexagon:nth-child(4),
+.row-4 .hexagon:nth-child(3),
+.row-4 .hexagon:nth-child(5),
+.row-5 .hexagon:nth-child(3),
+.row-5 .hexagon:nth-child(4) { 
+    animation-delay: calc(1 * var(--wave-delay)); 
+}
+
+/* Cercle 3: 12 hexagones */
+.row-2 .hexagon:nth-child(2),
+.row-2 .hexagon:nth-child(3),
+.row-2 .hexagon:nth-child(4),
+.row-3 .hexagon:nth-child(2),
+.row-3 .hexagon:nth-child(5),
+.row-4 .hexagon:nth-child(2),
+.row-4 .hexagon:nth-child(6),
+.row-5 .hexagon:nth-child(2),
+.row-5 .hexagon:nth-child(5),
+.row-6 .hexagon:nth-child(2),
+.row-6 .hexagon:nth-child(3),
+.row-6 .hexagon:nth-child(4) { 
+    animation-delay: calc(2 * var(--wave-delay)); 
+}
+
+/* Cercle 4: 12 hexagones extérieurs */
+.row-1 .hexagon,
+.row-2 .hexagon:nth-child(1),
+.row-2 .hexagon:nth-child(5),
+.row-3 .hexagon:nth-child(1),
+.row-3 .hexagon:nth-child(6),
+.row-4 .hexagon:nth-child(1),
+.row-4 .hexagon:nth-child(7),
+.row-5 .hexagon:nth-child(1),
+.row-5 .hexagon:nth-child(6),
+.row-6 .hexagon:nth-child(1),
+.row-6 .hexagon:nth-child(5),
+.row-7 .hexagon { 
+    animation-delay: calc(3 * var(--wave-delay)); 
+}
+
+
+/* === ACCESSIBILITÉ === */
+@media (prefers-reduced-motion: reduce) {
+    .hexagon {
+        animation: none;
+    }
+}
